@@ -1,5 +1,8 @@
 # Changelog for RedAlert2
 
+1.6.4 - Last update of the AssetBundle version of the mod
+
+
 1.6.3 - Fixed wrong author name
 
 

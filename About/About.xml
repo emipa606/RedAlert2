@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Red Alert 2 (Continued)</name>
+  <name>[1.6] Red Alert 2 (Continued)</name>
   <packageId>Mlie.RedAlert2</packageId>
   <author>AKreedz</author>
   <url>https://github.com/emipa606/RedAlert2</url>
@@ -30,8 +30,9 @@
 Update of AKreedz mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=1499370491
 
-[b]The release of RimWorld 1.6 added improved support for [url=https://github.com/emipa606/AssetBuilder/blob/main/README.md]Asset Bundles[/url][/b].
-To avoid doubling the size of the mod, it was re-released using only Asset Bundles, you can find the previous version of this mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2027695878]here[/url].
+[b]The release of RimWorld 1.7 added a system where assets like textures and sounds can be cached to improve performance[/b].
+To avoid doubling the size of the mod, it was re-released with only this cache included, you can find the new version of this mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850315525]here[/url].
+This version will not receive any further updates.
 
 - Added support for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2451324814][SYR] Trait Value[/url]
 
@@ -40,7 +41,7 @@ To avoid doubling the size of the mod, it was re-released using only Asset Bundl
 [table]
 	[tr]
 		[td][url=https://discord.gg/h5TY6DA][img]https://img.litet.net/logos/Discord.png[/img][/url][/td]
-		[td][url=https://github.com/emipa606/RedAlert2][img]https://img.litet.net/logos/Github.png[/img][/url][/td]
+		[td][url=https://github.com/emipa606/RedAlert2/tree/assetbundles][img]https://img.litet.net/logos/Github.png[/img][/url][/td]
     [/tr]
     [tr]
         [td][img]https://img.litet.net/logos/SafeToAdd.png[/img][/td]
@@ -212,6 +213,6 @@ Emmmmmm....
 [*] Use [url=https://github.com/RimSort/RimSort/releases/latest]RimSort[/url] to sort your mods
 [/list] 
 
-[url=https://steamcommunity.com/sharedfiles/filedetails/changelog/3542181858][img]https://img.shields.io/github/v/release/emipa606/RedAlert2?label=latest%20version&amp;style=plastic&amp;color=9f1111&amp;labelColor=black[/img][/url] | tags: yuri</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.6.3</modVersion>
+[url=https://steamcommunity.com/sharedfiles/filedetails/changelog/3542181858][img]https://img.shields.io/github/v/release/emipa606/RedAlert2?label=latest%20version&amp;style=plastic&amp;color=9f1111&amp;labelColor=black[/img][/url] | yuri</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.6.4</modVersion>
 </ModMetaData>

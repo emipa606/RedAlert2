@@ -43,10 +43,7 @@ public class CompGoldMiner : ThingComp
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
-        if (goldMineral != null)
-        {
-            goldMineral.harvester = null;
-        }
+        goldMineral?.harvester = null;
     }
 
 
@@ -60,24 +57,12 @@ public class CompGoldMiner : ThingComp
         yield return new Command_Action
         {
             defaultLabel = "DEBUG: Fill",
-            action = delegate
-            {
-                if (goldMineral != null)
-                {
-                    goldMineral.GoldStore = 3000;
-                }
-            }
+            action = delegate { goldMineral?.GoldStore = 3000; }
         };
         yield return new Command_Action
         {
             defaultLabel = "DEBUG: AlmostEmpty",
-            action = delegate
-            {
-                if (goldMineral != null)
-                {
-                    goldMineral.GoldStore = 50;
-                }
-            }
+            action = delegate { goldMineral?.GoldStore = 50; }
         };
     }
 
@@ -88,10 +73,6 @@ public class CompGoldMiner : ThingComp
         if (goldMineral == null)
         {
             parent.Map.overlayDrawer.DrawOverlay(parent, OverlayTypes.OutOfFuel);
-
-
-            // if (this.Props.drawFuelGaugeInMap)
-            //  {
         }
     }
 }

@@ -7,7 +7,6 @@ namespace ra2;
 
 public class Comp_RemovingGun : ThingComp
 {
-    // public Thing nowHitBuild;
     private int hitTime;
     private Thing lastHitBuild;
     private int ticks;
@@ -19,7 +18,6 @@ public class Comp_RemovingGun : ThingComp
         hitTime = 0;
         ticks = 0;
         lastHitBuild = null;
-        //    this.nowHitBuild = null;
     }
 
     public void resolveHitBuilding(Thing nowbuilding)
@@ -46,7 +44,6 @@ public class Comp_RemovingGun : ThingComp
         Scribe_Values.Look(ref hitTime, "hitTime");
         Scribe_Values.Look(ref ticks, "ticks");
         Scribe_References.Look(ref lastHitBuild, "lastHitBuild");
-        // Scribe_References.Look<Thing>(ref this.nowHitBuild, "nowHitBuild", false);
     }
 
     public override void CompTick()
@@ -129,7 +126,4 @@ public class Comp_RemovingGun : ThingComp
         hitTime = 0;
         ticks = 0;
     }
-
-    // public CompProperties_RemovingGun Props =>
-    //  ((CompProperties_RemovingGun)base.props);
 }

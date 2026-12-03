@@ -45,7 +45,7 @@ public class Projectile_Tanya : Projectile
 
                     bodypart = bpr;
                     break;
-                } //.GetBrain();
+                }
 
                 if (bodypart != null && ptype == 1)
                 {

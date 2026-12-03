@@ -8,8 +8,6 @@ public static class IncidentWorker_RaidEnemy_TryExecuteWorker
 {
     public static void Postfix(IncidentParms parms)
     {
-        //Traverse traverse = Traverse.Create(__parms);
-        //Thing value3 = traverse.Field("launcher").GetValue<Thing>();
         IncidentWorker_Ra2RaidEnemy.TryExecuteWorker(parms);
     }
 }

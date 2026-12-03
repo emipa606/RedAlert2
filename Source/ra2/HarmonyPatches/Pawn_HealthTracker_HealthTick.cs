@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using System;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -8,6 +9,7 @@ namespace ra2.Yuri;
 [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.HealthTick))]
 public static class Pawn_HealthTracker_HealthTick
 {
+    [Obsolete("Try to leave HugsLib")]
     public static void Postfix(Pawn ___pawn)
     {
         ModBaseRa2.Instance._controlstorage.checkBeControlerExist(___pawn);

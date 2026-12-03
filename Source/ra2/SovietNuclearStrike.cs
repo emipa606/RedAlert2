@@ -21,6 +21,8 @@ public class SovietNuclearStrike : ThingWithComps
 
     private readonly int BlastRadius = 20;
 
+    private readonly float Yield = 250f;
+
     private readonly List<IntVec3> cellsToAffect = [];
 
     private readonly List<Thing> damagedThings = [];
@@ -30,8 +32,6 @@ public class SovietNuclearStrike : ThingWithComps
     private readonly int range = 56;
 
     private readonly int shockwave = 20;
-
-    private readonly float Yield = 250f;
 
 
     public IntVec3 landPos;
@@ -103,10 +103,6 @@ public class SovietNuclearStrike : ThingWithComps
         startTick = Find.TickManager.TicksGame;
         Find.TickManager.slower.SignalForceNormalSpeed();
 
-
-        //  this.StripRoofs();
-
-
         LongEventHandler.QueueLongEvent(delegate
         {
             if (Find.CurrentMap == Map)
@@ -145,7 +141,6 @@ public class SovietNuclearStrike : ThingWithComps
             return 500f;
         }
 
-        // return this.Yield * -Mathf.Log(num / this.Yield);
         return 500f - (1f * num);
     }
 
@@ -339,10 +334,7 @@ public class SovietNuclearStrike : ThingWithComps
                         }
 
                         var compRottable = pawn.Corpse.TryGetComp<CompRottable>();
-                        if (compRottable != null)
-                        {
-                            compRottable.RotProgress = 1E+10f;
-                        }
+                        compRottable?.RotProgress = 1E+10f;
                     }
                 }
             }

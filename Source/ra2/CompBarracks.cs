@@ -31,7 +31,7 @@ public class CompBarracks : ThingComp
             str = "BarracksEmpty".Translate();
         }
 
-        return str; //+ base.CompInspectStringExtra();
+        return str;
     }
 
 
@@ -45,7 +45,6 @@ public class CompBarracks : ThingComp
     public override void PostExposeData()
     {
         Scribe_Values.Look(ref ticks, "ticks");
-        //Scribe_Values.Look<List<String>>(ref this.trainPawns, "trainPawns", new List<string>(), false);
         Scribe_Collections.Look(ref trainPawns, "trainPawns", true);
     }
 
@@ -60,21 +59,17 @@ public class CompBarracks : ThingComp
             return;
         }
 
-        //  Log.Warning("1");
         if (trainPawns.Count <= 0)
         {
             return;
         }
 
-        //  Log.Warning("2");
         ticks++;
 
         if (getPawnCost(trainPawns[0]) > 0f && ticks >= trainTimeCalculate(trainPawns[0]))
         {
             trainPawnDone(trainPawns[0]);
         }
-
-        //String firstPawn = trainPawns[0];
     }
 
     private static float trainTimeCalculate(string pawn)
@@ -113,8 +108,6 @@ public class CompBarracks : ThingComp
 
         return 0f;
     }
-    //  public Building Barracks;
-
 
     private void canTrain(CompRefuelable cr, string def, float amount)
     {
@@ -138,8 +131,6 @@ public class CompBarracks : ThingComp
             allowAddictions: false);
         var item = PawnGenerator.GeneratePawn(request);
         var ps = item.story;
-        //ps.Childhood = null;
-        //ps.Adulthood = null;
         ps.traits.allTraits = [];
         ps.traits.GainTrait(new Trait(DefDatabase<TraitDef>.GetNamed("ra2_MakeSoldier")));
         ps.traits.GainTrait(new Trait(TraitDefOf.Psychopath));
@@ -169,7 +160,6 @@ public class CompBarracks : ThingComp
         }
         else
         {
-            // bool flag = true;
             if (getAllTanya().Count > 0)
             {
                 foreach (var tanya in getAllTanya())
@@ -305,7 +295,6 @@ public class CompBarracks : ThingComp
         ps.hairDef = hair;
         ps.HairColor = new Color(1, 0.8f, 0);
 
-        //st.SkinColor = new UnityEngine.Color(0.98f,0.76f,0.71f);
         ps.skinColorOverride = new Color(0.98f, 0.76f, 0.71f);
 
 
@@ -313,8 +302,6 @@ public class CompBarracks : ThingComp
         pe.Remove(pe.Primary);
         pe.AddEquipment((ThingWithComps)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Gun_Tanya")));
 
-
-        //item.story = st;
         return item;
     }
 

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using HugsLib.Utils;
 using RimWorld;
 using Verse;
@@ -7,7 +8,8 @@ using Verse.Sound;
 
 namespace ra2.Yuri;
 
-public class Controlstorage : UtilityWorldObject, IExposable
+[Obsolete("Try to leave HugsLib")]
+public class Controlstorage : UtilityWorldObject
 
 {
     private Dictionary<Pawn, Faction> BeControlerAndBeforeFaction = new();
@@ -18,8 +20,6 @@ public class Controlstorage : UtilityWorldObject, IExposable
     public override void ExposeData()
     {
         base.ExposeData();
-        //Scribe_Deep.Look<Pawn, Pawn>(ref this.ControlerAndBeControler, "ControlerAndBeControler", LookMode.Value, LookMode.Deep);
-        //Scribe_Collections.Look(ref _store, "store",LookMode.Value, LookMode.Deep, ref _idWorkingList, ref _extendedPawnDataWorkingList);
         Scribe_Collections.Look(ref ControlerAndBeControler, "ControlerAndBeControler", LookMode.Reference,
             LookMode.Reference);
         Scribe_Collections.Look(ref BeControlerAndControler, "BeControlerAndControler", LookMode.Reference,
@@ -183,10 +183,7 @@ public class Controlstorage : UtilityWorldObject, IExposable
             becontroler.SetFaction(controler.Faction);
             becontroler.kindDef = tmp;
 
-            if (becontroler.drafter != null)
-            {
-                becontroler.drafter.Drafted = true;
-            }
+            becontroler.drafter?.Drafted = true;
 
 
             if (becontroler.AnimalOrWildMan())
@@ -208,7 +205,6 @@ public class Controlstorage : UtilityWorldObject, IExposable
         }
         else
         {
-            //TODO
             return false;
         }
 

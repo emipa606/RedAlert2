@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -7,7 +8,7 @@ using Verse.Sound;
 
 namespace ra2;
 
-// [StaticConstructorOnStartup]
+[Obsolete("Try to leave HugsLib")]
 public class CompAlliedSuperWeapon : ThingComp
 {
     private readonly string path = "ra2/Projectile/Lighting";
@@ -26,7 +27,6 @@ public class CompAlliedSuperWeapon : ThingComp
     public override void CompTick()
     {
         base.CompTick();
-        // if(pb==null) this.pb = base.parent as Building_SuperWeapon;
         ticktime = pb.ticks;
         canFire = pb.canFire;
 
@@ -39,13 +39,7 @@ public class CompAlliedSuperWeapon : ThingComp
 
     private Material getShellMat()
     {
-        // Material result = MaterialPool.MatFrom(path + "0");
-        if (ticktime < 34910 && !canFire)
-        {
-            return oldt;
-        }
-
-        if (!hasPower() || ticktime % 4 != 0 && oldt != null)
+        if (ticktime < 34910 && !canFire || !hasPower() || ticktime % 4 != 0 && oldt != null)
         {
             return oldt;
         }
@@ -55,8 +49,6 @@ public class CompAlliedSuperWeapon : ThingComp
 
         oldt = result;
         return result;
-
-        // result = MaterialPool.MatFrom(path + index);
     }
 
 
@@ -82,7 +74,6 @@ public class CompAlliedSuperWeapon : ThingComp
         matrix.SetTRS(vector, parent.Rotation.AsQuat, s);
         Graphics.DrawMesh(MeshPool.plane10, matrix, mt, 0);
         vector = parent.TrueCenter() + new Vector3(2f, 3f, 1f);
-        // s = new Vector3(pb.def.graphicData.drawSize.x / 5, 1f, pb.def.graphicData.drawSize.y / 4f);
         matrix.SetTRS(vector, parent.Rotation.AsQuat, s);
         Graphics.DrawMesh(MeshPool.plane10, matrix, mt, 0);
     }

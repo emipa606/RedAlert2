@@ -6,11 +6,7 @@ namespace ra2;
 
 public class Building_GoldMineral : Building
 {
-    // private Sustainer spraySustainer;
     private int goldStore = 3000;
-
-
-    //private IntermittentSteamSprayer steamSprayer;
 
     public Building harvester;
     public int ticks;
@@ -25,7 +21,6 @@ public class Building_GoldMineral : Building
     {
         var sb = new StringBuilder();
 
-        // sb.Append(base.GetInspectString());
         sb.Append($"{"GoldMineralStore".Translate() + ":"}{goldStore}/3000");
 
         return sb.ToString();
@@ -66,6 +61,4 @@ public class Building_GoldMineral : Building
         Scribe_Values.Look(ref ticks, "ticks");
         Scribe_Values.Look(ref goldStore, "goldStore", 3000);
     }
-
-    //private int spraySustainerStartTick = -999;
 }

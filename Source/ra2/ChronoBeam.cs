@@ -39,8 +39,6 @@ public class ChronoBeam : Thing
 
     protected override void Tick()
     {
-        // int num = this.ticks;
-        // this.ticks = num + 1;
         ticks++;
         if (ticks > 60)
         {

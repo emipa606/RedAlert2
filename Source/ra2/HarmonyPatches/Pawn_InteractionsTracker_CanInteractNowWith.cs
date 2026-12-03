@@ -13,7 +13,6 @@ public static class Pawn_InteractionsTracker_CanInteractNowWith
     {
         if (recipient.kindDef.defName.StartsWith("ra2") || ___pawn.kindDef.defName.StartsWith("ra2"))
         {
-            //Log.Warning(recipient.kindDef.defName + "/" + value3.kindDef.defName + "/" + __result);
             __result = false;
         }
     }

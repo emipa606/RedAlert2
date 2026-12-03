@@ -40,7 +40,6 @@ public class AmazingBelt : Apparel
     {
         base.ExposeData();
         Scribe_Values.Look(ref ticks, "ticks");
-        // Scribe_Deep.Look<int>(ref this.ticks,"ticks",0,false);
     }
 
     protected override void Tick()
@@ -61,7 +60,6 @@ public class AmazingBelt : Apparel
 
     public override IEnumerable<Gizmo> GetWornGizmos()
     {
-        //  base.GetWornGizmos();
         if (Find.Selector.SingleSelectedThing != Wearer)
         {
             yield break;
@@ -128,7 +126,6 @@ public class AmazingBelt : Apparel
                     }
 
                     FleckMaker.ThrowExplosionCell(target.Cell, map, FleckDefOf.ExplosionFlash, new Color(1, 1, 1));
-                    // MoteMaker.ThrowExplosionCell(target.Cell, map, ThingDefOf.Mote_ExplosionFlash, new UnityEngine.Color(1,1,1));
                     for (var asd = 0; asd < 60; asd++)
                     {
                         FleckMaker.ThrowExplosionCell(casterPawn.Position, map, FleckDefOf.ExplosionFlash,
@@ -156,7 +153,6 @@ public class AmazingBelt : Apparel
                     var dinfo = new DamageInfo(DamageDefOf.Stun, (int)(dist * 0.1), -1, 1, null, null,
                         Wearer.equipment.Primary.def, DamageInfo.SourceCategory.ThingOrUnknown, casterPawn);
                     casterPawn.TakeDamage(dinfo);
-                    // Log.Warning(target+"VV");
                 }
             };
         }
@@ -178,70 +174,72 @@ public class AmazingBelt : Apparel
             yield break;
         }
 
+        var canCast = ticks <= 0 && Wearer != null && Wearer.drafter.Drafted && !Wearer.stances.stunner.Stunned;
+        yield return new Command_YuriAction
         {
-            var canCast = ticks <= 0 && Wearer.drafter.Drafted && !Wearer.stances.stunner.Stunned;
-            yield return new Command_YuriAction
+            defaultLabel = "YuriExpTitle".Translate(),
+            icon = ContentFinder<Texture2D>.Get("ra2/Things/Misc/yuriExpIcon"),
+            Disabled = !canCast,
+            caster = Wearer,
+            hotKey = KeyBindingDefOf.Misc4,
+            action = delegate
             {
-                defaultLabel = "YuriExpTitle".Translate(),
-                icon = ContentFinder<Texture2D>.Get("ra2/Things/Misc/yuriExpIcon"),
-                Disabled = !canCast,
-                caster = Wearer,
-                hotKey = KeyBindingDefOf.Misc4,
-                action = delegate
+                var pawn = Wearer;
+                var df = DefDatabase<DamageDef>.GetNamed("YuriExp");
+                if (pawn == null)
                 {
-                    var pawn = Wearer;
-                    var df = DefDatabase<DamageDef>.GetNamed("YuriExp");
-                    foreach (var cell in CellsAround(pawn.Position, 7))
+                    return;
+                }
+
+                foreach (var cell in CellsAround(pawn.Position, 7))
+                {
+                    var list = pawn.Map.thingGrid.ThingsListAt(cell);
+                    try
                     {
-                        // if (!cell.IsValid) continue;
-                        var list = pawn.Map.thingGrid.ThingsListAt(cell);
-                        try
+                        if (list.Count < 1)
                         {
-                            if (list.Count < 1)
+                            continue;
+                        }
+
+                        foreach (var thing in list)
+                        {
+                            Pawn p;
+                            if ((p = thing as Pawn) == null)
                             {
                                 continue;
                             }
 
-                            foreach (var thing in list)
+                            if (p.kindDef.defName.EqualsIgnoreCase("ra2_yuriyuri"))
                             {
-                                Pawn p;
-                                if ((p = thing as Pawn) == null)
-                                {
-                                    continue;
-                                }
+                                continue;
+                            }
 
-                                if (p.kindDef.defName.EqualsIgnoreCase("ra2_yuriyuri"))
-                                {
-                                    continue;
-                                }
+                            if (!p.RaceProps.IsFlesh)
+                            {
+                                continue;
+                            }
 
-                                if (!p.RaceProps.IsFlesh)
-                                {
-                                    continue;
-                                }
+                            {
+                                p.Kill(new DamageInfo(df, 0));
+                            }
 
-                                {
-                                    p.Kill(new DamageInfo(df, 0));
-                                }
-
-                                if (!(p.Faction == Faction.OfPlayer &&
-                                      p.kindDef.defName.StartsWith("ra2_")))
-                                {
-                                    p.Corpse.Kill();
-                                }
+                            if (!(p.Faction == Faction.OfPlayer &&
+                                  p.kindDef.defName.StartsWith("ra2_")))
+                            {
+                                p.Corpse.Kill();
                             }
                         }
-                        catch (Exception e)
-                        {
-                            Log.Warning($"{e}233");
-                        }
                     }
-
-                    pawn.stances.stunner.StunFor(120, null);
-                    ticks = 300;
-                    GenExplosion.DoExplosion(pawn.Position, pawn.Map, 7f, df, pawn, 0);
+                    catch (Exception e)
+                    {
+                        Log.Warning($"{e}233");
+                    }
                 }
-            };
-        }
+
+                pawn.stances.stunner.StunFor(120, null);
+                ticks = 300;
+                GenExplosion.DoExplosion(pawn.Position, pawn.Map, 7f, df, pawn, 0);
+            }
+        };
     }
 }

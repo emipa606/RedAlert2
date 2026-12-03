@@ -6,6 +6,7 @@ using ra2.Yuri;
 
 namespace ra2;
 
+[Obsolete("Try to leave HugsLib")]
 public class ModBaseRa2 : ModBase
 {
     public static Settings settings;

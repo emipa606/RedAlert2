@@ -20,8 +20,6 @@ public class Building_GoldMiner : Building
         sb.Append("\n" + "GoldMinerProgress".Translate() + ":" + ((float)(tickss / 36.0)).ToString("#0.00") +
                   "%");
 
-
-        // String sb = base.GetInspectString() + "\n" + Translator.Translate("restoreBullet") + ":" + this.restoreBullet + "\n" + Translator.Translate("restoreProgress") + ":" + (this.ticks);
         return sb.ToString();
     }
 }

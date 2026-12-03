@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Text;
 using RimWorld;
 using RimWorld.Planet;
@@ -7,10 +8,10 @@ using Verse;
 
 namespace ra2;
 
+[Obsolete("Try to leave HugsLib")]
 public class Building_SuperWeapon : Building
 {
     private readonly int MaxLaunchDistance = 350;
-    // private SuperWeaponType type;
 
     private readonly StunHandler stunner;
 
@@ -21,7 +22,6 @@ public class Building_SuperWeapon : Building
     public Building_SuperWeapon()
     {
         stunner = new StunHandler(this);
-        // this.type = getType();
     }
 
 
@@ -39,8 +39,6 @@ public class Building_SuperWeapon : Building
             sb.Append("\n" + "ReadytoLaunch".Translate());
         }
 
-
-        // String sb = base.GetInspectString() + "\n" + Translator.Translate("restoreBullet") + ":" + this.restoreBullet + "\n" + Translator.Translate("restoreProgress") + ":" + (this.ticks);
         return sb.ToString();
     }
 
@@ -67,7 +65,6 @@ public class Building_SuperWeapon : Building
         {
             return !canFire;
         }
-        //  if (canFire) return false;
 
         return false;
     }
@@ -77,7 +74,6 @@ public class Building_SuperWeapon : Building
         base.ExposeData();
         Scribe_Values.Look(ref ticks, "ticks");
         Scribe_Values.Look(ref canFire, "canFire");
-        //Scribe_Values.Look<SuperWeaponType>(ref this.type, "canFire", SuperWeaponType.Soviet, false);
     }
 
     protected override void Tick()
@@ -113,11 +109,6 @@ public class Building_SuperWeapon : Building
 
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        /*
-        foreach (Gizmo gz in this.GetGizmos()) {
-            yield return gz;
-        }
-        */
         if (DebugSettings.godMode)
         {
             yield return new Command_Action
@@ -189,11 +180,8 @@ public class Building_SuperWeapon : Building
                 canTargetPawns = true,
                 canTargetFires = true
             };
-            targeter.BeginTargeting(tg, delegate(LocalTargetInfo x)
-            {
-                //GenDraw.DrawRadiusRing(UI.MouseCell(), range);
-                TryLaunch(x.ToGlobalTargetInfo(map));
-            }, null, ActionWhenFinished, ic);
+            targeter.BeginTargeting(tg, delegate(LocalTargetInfo x) { TryLaunch(x.ToGlobalTargetInfo(map)); }, null,
+                ActionWhenFinished, ic);
             return true;
 
             void ActionWhenFinished()
@@ -237,8 +225,6 @@ public class Building_SuperWeapon : Building
             SuperWeaponAction.Allied(target, Position, map, target.Tile);
         }
 
-
-        //   }
         CameraJumper.TryHideWorld();
     }
 }

@@ -27,8 +27,7 @@ public class Verb_Chrono : Verb
             return false;
         }
 
-        var shootLine = new ShootLine();
-        if (verbProps.stopBurstWithoutLos && !TryFindShootLineFromTo(caster.Position, currentTarget, out shootLine))
+        if (verbProps.stopBurstWithoutLos && !TryFindShootLineFromTo(caster.Position, currentTarget, out _))
         {
             return false;
         }
@@ -36,57 +35,8 @@ public class Verb_Chrono : Verb
         var comp = EquipmentSource?.GetComp<CompChangeableProjectile>();
         comp?.Notify_ProjectileLaunched();
 
-        var compMannable = caster.TryGetComp<CompMannable>();
-        if (compMannable?.ManningPawn != null)
-        {
-        }
-
-
         SpawnBeam();
         hitThing();
-
-
-        var shotReport = ShotReport.HitReportFor(caster, this, currentTarget);
-        var randomCoverToMissInto = shotReport.GetRandomCoverToMissInto();
-        _ = randomCoverToMissInto?.def;
-        if (!Rand.Chance(shotReport.AimOnTargetChance_IgnoringPosture))
-        {
-            shootLine.ChangeDestToMissWild(shotReport.AimOnTargetChance_StandardTarget, false, caster.Map);
-
-            var nonTargetWorld = ProjectileHitFlags.NonTargetWorld;
-            if (Rand.Chance(0.5f) && canHitNonTargetPawnsNow)
-            {
-                nonTargetWorld |= ProjectileHitFlags.NonTargetPawns;
-            }
-
-            return true;
-        }
-
-        if (currentTarget.Thing != null && currentTarget.Thing.def.category == ThingCategory.Pawn &&
-            !Rand.Chance(shotReport.PassCoverChance))
-        {
-            var nonTargetWorld = ProjectileHitFlags.NonTargetWorld;
-            if (canHitNonTargetPawnsNow)
-            {
-                nonTargetWorld |= ProjectileHitFlags.NonTargetPawns;
-            }
-
-            return true;
-        }
-
-
-        var intendedTarget = ProjectileHitFlags.IntendedTarget;
-        if (canHitNonTargetPawnsNow)
-        {
-            intendedTarget |= ProjectileHitFlags.NonTargetPawns;
-        }
-
-        if (currentTarget.Thing != null &&
-            (!currentTarget.HasThing || currentTarget.Thing.def.Fillage == FillCategory.Full))
-        {
-            intendedTarget |= ProjectileHitFlags.NonTargetWorld;
-        }
-
         return true;
     }
 

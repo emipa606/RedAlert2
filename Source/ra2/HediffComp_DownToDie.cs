@@ -15,65 +15,63 @@ public class HediffComp_DownToDie : HediffComp
         base.CompPostTick(ref severityAdjustment);
 
 
+        var pe = Pawn.equipment;
+        var pa = Pawn.apparel;
+        if (Pawn.Faction == Faction.OfPlayer)
         {
-            var pe = Pawn.equipment;
-            var pa = Pawn.apparel;
-            if (Pawn.Faction == Faction.OfPlayer)
+            if (Pawn.kindDef.defName == "ra2_AlliedTanya")
             {
-                if (Pawn.kindDef.defName == "ra2_AlliedTanya")
-                {
-                }
-                else if (pe.Primary == null || pe.Primary.def != getDefaultGun(Pawn.kindDef.defName))
-                {
-                    pe.Remove(pe.Primary);
-                    pe.AddEquipment((ThingWithComps)ThingMaker.MakeThing(getDefaultGun(Pawn.kindDef.defName)));
-                }
+            }
+            else if (pe.Primary == null || pe.Primary.def != getDefaultGun(Pawn.kindDef.defName))
+            {
+                pe.Remove(pe.Primary);
+                pe.AddEquipment((ThingWithComps)ThingMaker.MakeThing(getDefaultGun(Pawn.kindDef.defName)));
+            }
 
-                if (Pawn.kindDef.defName == "ra2_AlliedChrono")
+            if (Pawn.kindDef.defName == "ra2_AlliedChrono")
+            {
+                var hasHat = false;
+                foreach (var ap in Pawn.apparel.WornApparel)
                 {
-                    var hasHat = false;
-                    foreach (var ap in Pawn.apparel.WornApparel)
+                    if (ap.def.defName != "ra2_Hat_Chrono")
                     {
-                        if (ap.def.defName != "ra2_Hat_Chrono")
-                        {
-                            continue;
-                        }
-
-                        hasHat = true;
-                        break;
+                        continue;
                     }
 
-                    if (!hasHat)
+                    hasHat = true;
+                    break;
+                }
+
+                if (!hasHat)
+                {
+                    Pawn.apparel.Wear(
+                        (Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Hat_Chrono")));
+                }
+            }
+
+            if (pa.WornApparel == null)
+            {
+                pa.Wear((Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Belt")));
+            }
+
+            var hasBelt = false;
+            if (pa.WornApparel != null)
+            {
+                foreach (var ap in pa.WornApparel)
+                {
+                    if (!ap.def.defName.Equals("ra2_Belt"))
                     {
-                        Pawn.apparel.Wear(
-                            (Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Hat_Chrono")));
+                        continue;
                     }
-                }
 
-                if (pa.WornApparel == null)
-                {
-                    pa.Wear((Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Belt")));
+                    hasBelt = true;
+                    break;
                 }
+            }
 
-                var hasBelt = false;
-                if (pa.WornApparel != null)
-                {
-                    foreach (var ap in pa.WornApparel)
-                    {
-                        if (!ap.def.defName.Equals("ra2_Belt"))
-                        {
-                            continue;
-                        }
-
-                        hasBelt = true;
-                        break;
-                    }
-                }
-
-                if (!hasBelt)
-                {
-                    pa.Wear((Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Belt")));
-                }
+            if (!hasBelt)
+            {
+                pa.Wear((Apparel)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("ra2_Belt")));
             }
         }
 
@@ -88,9 +86,6 @@ public class HediffComp_DownToDie : HediffComp
             return;
         }
 
-        //Apparel ap = base.Pawn.apparel.WornApparel.Find(x => x.TryGetComp<CompDownToDie>() != null);
-        //ap.Destroy(DestroyMode.Vanish);
-        //base.Pawn.apparel.Remove(ap);
         var dinfo = new DamageInfo(DamageDefOf.Crush, 100, 0, 0);
         var bodypart = Pawn.health.hediffSet;
         foreach (var record in bodypart.GetNotMissingParts())
@@ -111,10 +106,6 @@ public class HediffComp_DownToDie : HediffComp
     {
         base.Notify_PawnDied(dinfo, culprit);
         var pk = Pawn.kindDef.defName;
-        // Log.Warning(pk);
-        // if (pk.EqualsIgnoreCase("ra2_sovietdesolator")||pk.EqualsIgnoreCase("ra2_sovietteslatrooper")|| pk.EqualsIgnoreCase("ra2_alliedsiegecadre")|| pk.EqualsIgnoreCase("ra2_alliedsniper")||pk.EqualsIgnoreCase("ra2_AlliedChrono")|| pk.EqualsIgnoreCase("ra2_yuriyuri")|| pk.EqualsIgnoreCase("ra2_yuribrute")) {
-        //      base.Pawn.apparel.DestroyAll();
-        //  }
         var death = DefDatabase<SoundDef>.GetNamed($"{pk}_death", false);
         if (pk.EndsWith("Engineer"))
         {
@@ -159,7 +150,7 @@ public class HediffComp_DownToDie : HediffComp
     }
 
 
-    private ThingDef getDefaultGun(string def)
+    private static ThingDef getDefaultGun(string def)
     {
         var gundef = "ra2_Gun_Conscript";
         switch (def)

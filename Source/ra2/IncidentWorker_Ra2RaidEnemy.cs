@@ -17,7 +17,6 @@ public static class IncidentWorker_Ra2RaidEnemy
         {
             Find.MusicManagerPlay.ForcePlaySong(DefDatabase<SongDef>.GetNamed("ra2_soviet_music"), false);
 
-            // Log.Warning("your points is :"+ parms.points);
             if (parms.points >= 600)
             {
                 spawnSpecialPawn(parms, "ra2_SovietEngineer");
@@ -35,9 +34,6 @@ public static class IncidentWorker_Ra2RaidEnemy
 
             Find.LetterStack.ReceiveLetter("Dangerousunit".Translate(), builder.ToString(), LetterDefOf.Death,
                 apoTank);
-
-            //  Messages.Message(text+apoTank,MessageTypeDefOf.PawnDeath);
-
 
             return;
         }
@@ -66,8 +62,6 @@ public static class IncidentWorker_Ra2RaidEnemy
 
             var loc = CellFinder.RandomClosewalkCellNear(parms.spawnCenter, (Map)parms.target, 8);
             var pp = (Pawn)GenSpawn.Spawn(item, loc, (Map)parms.target, parms.spawnRotation);
-            //Lord ld = LordMaker.MakeNewLord(parms.faction, new LordJob_AssaultColony(parms.faction, false, false, true, false, true), (Map)parms.target);
-            //ld.AddPawn(pp);
             var pl = new List<Pawn> { pp };
             parms.raidStrategy.Worker.MakeLords(parms, pl);
 
@@ -92,7 +86,6 @@ public static class IncidentWorker_Ra2RaidEnemy
 
         Find.MusicManagerPlay.ForcePlaySong(DefDatabase<SongDef>.GetNamed("ra2_yuri_music"), false);
 
-        // Log.Warning("your points is :"+ parms.points);
         if (parms.points >= 500)
         {
             spawnSpecialPawn(parms, "ra2_YuriEngineer");
@@ -110,9 +103,6 @@ public static class IncidentWorker_Ra2RaidEnemy
         var pp = (Pawn)GenSpawn.Spawn(item, loc, (Map)parms.target, parms.spawnRotation);
         var pl = new List<Pawn> { pp };
         parms.raidStrategy.Worker.MakeLords(parms, pl);
-        // Lord ld = LordMaker.MakeNewLord(parms.faction, new LordJob_AssaultColony(parms.faction, false, false, true, false, true), (Map)parms.target);
-        //ld.AddPawn(pp);
-
         return pp;
     }
 
@@ -147,11 +137,8 @@ public static class IncidentWorker_Ra2RaidEnemy
         st.hairDef = hair;
         st.HairColor = new Color(1, 0.8f, 0);
 
-        //st.SkinColor = new UnityEngine.Color(0.98f,0.76f,0.71f);
         st.skinColorOverride = new Color(0.98f, 0.76f, 0.71f);
 
-
-        //item.story = st;
         return item;
     }
 }

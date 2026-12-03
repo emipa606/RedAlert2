@@ -1,8 +1,10 @@
+using System;
 using RimWorld;
 using Verse;
 
 namespace ra2.Yuri;
 
+[Obsolete("Try to leave HugsLib")]
 public class Verb_Yuri : Verb
 {
     private bool hitThing(Pawn becontroler)
@@ -33,11 +35,7 @@ public class Verb_Yuri : Verb
         }
 
         _ = caster;
-        Thing unused1 = EquipmentSource;
-
-
-        //SpawnBeam();
-
+        _ = EquipmentSource;
         return hitThing(currentTarget.Thing as Pawn);
     }
 

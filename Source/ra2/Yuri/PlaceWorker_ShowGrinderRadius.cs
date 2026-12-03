@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -9,7 +10,6 @@ public class PlaceWorker_ShowGrinderRadius : PlaceWorker
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
     {
         _ = Find.CurrentMap;
-        // drawit(center.ToVector3()+new Vector3(0.5f,0,1),7f, MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent, Color.red));
         GenDraw.DrawFieldEdges(CellsAround(center, Find.CurrentMap), Color.magenta);
     }
 
@@ -29,12 +29,9 @@ public class PlaceWorker_ShowGrinderRadius : PlaceWorker
 
         RegionTraverser.BreadthFirstTraverse(region, (_, r) => r.door == null, delegate(Region r)
         {
-            foreach (var item in r.Cells)
+            foreach (var item in r.Cells.Where(item => item.InHorDistOf(pos, 6f)))
             {
-                if (item.InHorDistOf(pos, 6f))
-                {
-                    result.Add(item);
-                }
+                result.Add(item);
             }
 
             return false;

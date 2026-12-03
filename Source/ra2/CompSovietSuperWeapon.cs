@@ -1,11 +1,12 @@
-﻿using RimWorld;
+﻿using System;
+using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
 
 namespace ra2;
 
-// [StaticConstructorOnStartup]
+[Obsolete("Try to leave HugsLib")]
 public class CompSovietSuperWeapon : ThingComp
 {
     private readonly string path = "ra2/Nuke/ra2_Nuke_";
@@ -17,7 +18,6 @@ public class CompSovietSuperWeapon : ThingComp
     public override void CompTick()
     {
         base.CompTick();
-        // if(pb==null) this.pb = base.parent as Building_SuperWeapon;
         ticktime = pb.ticks;
         canFire = pb.canFire;
 
@@ -35,7 +35,6 @@ public class CompSovietSuperWeapon : ThingComp
         if (ticktime is >= 34910 and < 35000 && !canFire)
         {
             var index = 10 - ((35000 - ticktime) / 9);
-            // Log.Warning(index + "?");
             result = MaterialPool.MatFrom(path + index);
         }
         else if (ticktime >= 35000 || canFire)
@@ -62,6 +61,5 @@ public class CompSovietSuperWeapon : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         pb = parent as Building_SuperWeapon;
-        //this.ticktime = 0;
     }
 }

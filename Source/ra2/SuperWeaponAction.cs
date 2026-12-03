@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using System.Text;
 using RimWorld;
 using RimWorld.Planet;
@@ -20,12 +21,13 @@ public static class SuperWeaponAction
         GenSpawn.Spawn(leavingMissle, pos, map);
     }
 
+    [Obsolete("Try to leave HugsLib")]
     public static void Allied(GlobalTargetInfo target, IntVec3 pos, Map map, PlanetTile tile)
     {
-        // map.GameConditionManager.ConditionIsActive(GameConditionDef.Named("ra2_AlliedStorm"));
         AlliedBooom(tile, target.Cell);
     }
 
+    [Obsolete("Try to leave HugsLib")]
     private static void AlliedBooom(int destinationTile, IntVec3 targetCell)
     {
         if (!Find.WorldObjects.AnyMapParentAt(destinationTile))
@@ -77,12 +79,8 @@ public static class SuperWeaponAction
 
             asc.SingleMap = mapParent.Map;
             _ = SoundInfo.InMap(new TargetInfo(asc.centerLocation.ToIntVec3, asc.SingleMap));
-            SoundDef.Named("ra2_StormAppear").PlayOneShotOnCamera(mapParent.Map); //.PlayOneShot(info);
+            SoundDef.Named("ra2_StormAppear").PlayOneShotOnCamera(mapParent.Map);
 
-
-            // SovietNuclearFallen bomb = (SovietNuclearFallen)ThingMaker.MakeThing(ThingDef.Named("SovietNuclearFallen"));
-            // bomb.targetCell = targetCell;
-            // bomb.ExactPosition = new Vector3(targetCell.x, 10, mapParent.Map.Size.z - 10);
             GenSpawn.Spawn(asc, asc.centerLocation.ToIntVec3, mapParent.Map);
             return;
         }

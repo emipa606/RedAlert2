@@ -11,9 +11,6 @@ public class CompSovietPower : CompPowerPlant
 
     private const float SpinRateFactor = 0.006666667f;
     private readonly string path = "ra2/Projectile/Lighting/";
-
-    //public static readonly Material PrismMat = MaterialPool.MatFrom("Things/Building/Power/WatermillGenerator/WatermillGeneratorBlades");
-    //public Material PrismMat;
     private bool cacheDirty = true;
     private float spinPosition;
     private float spinRate = 1f;
@@ -66,9 +63,6 @@ public class CompSovietPower : CompPowerPlant
         {
             Graphics.DrawMesh(MeshPool.plane10Flip, matrix, getMat(), 0);
         }
-
-
-        // Log.Warning("now index is "+getMat());
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)

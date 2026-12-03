@@ -16,8 +16,6 @@ public class TurretTop_CustomSize
 
     private readonly Building_CustomTurretGun parentTurret;
 
-    private float curRotationInt;
-
     private bool idleTurnClockwise;
 
     private int idleTurnTicksLeft;
@@ -36,18 +34,18 @@ public class TurretTop_CustomSize
 
     private float CurRotation
     {
-        get => curRotationInt;
+        get;
         set
         {
-            curRotationInt = value;
-            if (curRotationInt > 360.0)
+            field = value;
+            if (field > 360.0)
             {
-                curRotationInt -= 360f;
+                field -= 360f;
             }
 
-            if (curRotationInt < 0.0)
+            if (field < 0.0)
             {
-                curRotationInt += 360f;
+                field += 360f;
             }
         }
     }
@@ -55,6 +53,16 @@ public class TurretTop_CustomSize
     public void TurretTopTick()
     {
         var airmode = parentDefense != null && parentTurret == null;
+
+        if (parentDefense == null)
+        {
+            return;
+        }
+
+        if (parentTurret == null)
+        {
+            return;
+        }
 
         var currentTarget = airmode ? parentDefense.nowTarget : parentTurret.CurrentTarget;
 
@@ -101,10 +109,31 @@ public class TurretTop_CustomSize
         var airmode = parentDefense != null && parentTurret == null;
 
         var matrix4x = default(Matrix4x4);
-        matrix4x.SetTRS((airmode ? parentDefense.DrawPos : parentTurret.DrawPos) + Altitudes.AltIncVect,
-            CurRotation.ToQuat(),
-            (airmode ? parentDefense.TopSizeComp : parentTurret.TopSizeComp) == null ? Vector3.one :
-            airmode ? parentDefense.TopSizeComp.Props.topSize : parentTurret.TopSizeComp.Props.topSize);
+        if (parentDefense == null)
+        {
+            return;
+        }
+
+        if (parentTurret == null)
+        {
+            return;
+        }
+
+        if (airmode)
+        {
+            matrix4x.SetTRS(parentDefense.DrawPos + Altitudes.AltIncVect,
+                CurRotation.ToQuat(),
+                (airmode ? parentDefense.TopSizeComp : parentTurret.TopSizeComp) == null ? Vector3.one :
+                airmode ? parentDefense.TopSizeComp.Props.topSize : parentTurret.TopSizeComp.Props.topSize);
+        }
+        else
+        {
+            matrix4x.SetTRS(parentTurret.DrawPos + Altitudes.AltIncVect,
+                CurRotation.ToQuat(),
+                (airmode ? parentDefense.TopSizeComp : parentTurret.TopSizeComp) == null ? Vector3.one :
+                airmode ? parentDefense.TopSizeComp.Props.topSize : parentTurret.TopSizeComp.Props.topSize);
+        }
+
         Graphics.DrawMesh(MeshPool.plane20, matrix4x,
             airmode ? parentDefense.def.building.turretTopMat : parentTurret.def.building.turretTopMat, 0);
     }

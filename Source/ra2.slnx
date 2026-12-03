@@ -6,4 +6,206 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="ra2/ra2.csproj" />
+  <Folder Name="/XML/1.7/Defs/SoundDefs/Death/">
+    <File Path="../1.7/Defs/SoundDefs/Death/death.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/Yuri/">
+    <File Path="../1.7/Defs/SoundDefs/Yuri/brute.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Yuri/grinder.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Yuri/initiate.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Yuri/ra2Barracks.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Yuri/yuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Yuri/Buildings/">
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Buildings/ra2_Ba.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Buildings/ra2_Misc.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Buildings/ra2_techYuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Yuri/Soldiers/">
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Soldiers/Items_BruteGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Soldiers/Items_Engineer.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Soldiers/Items_InitiateGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Yuri/Soldiers/Items_YuriGun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/">
+    <File Path="../1.7/Defs/ThingDefs/Building_Base.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Item_clothBase.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Items_CantGetGunBase.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Items_Ra2Belt.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/BodyDefs/">
+    <File Path="../1.7/Defs/BodyDefs/Bodies_Tank.xml" />
+    <File Path="../1.7/Defs/BodyDefs/Bodyparts_Tank.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Soviet/MiscItems/">
+    <File Path="../1.7/Defs/ThingDefs/Soviet/MiscItems/Items_ApoSoviet.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/MiscItems/Items_Soviet.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/RaceDefs/">
+    <File Path="../1.7/Defs/RaceDefs/Races_Human_Allied.xml" />
+    <File Path="../1.7/Defs/RaceDefs/Races_Human_RA2.xml" />
+    <File Path="../1.7/Defs/RaceDefs/Races_Human_Yuri.xml" />
+    <File Path="../1.7/Defs/RaceDefs/Races_Tank_Allied.xml" />
+    <File Path="../1.7/Defs/RaceDefs/Races_Tank_Base.xml" />
+    <File Path="../1.7/Defs/RaceDefs/Races_Tank_Soviet.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Soviet/Buildings/">
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_AirDefense.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_Ba.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_EarthHammer.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_Pillbox.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_Power.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_techSoviet.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Buildings/ra2_tesla.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/DamageDefs/">
+    <File Path="../1.7/Defs/DamageDefs/Damages_ApoTank.xml" />
+    <File Path="../1.7/Defs/DamageDefs/Damages_Desolator.xml" />
+    <File Path="../1.7/Defs/DamageDefs/Damages_Earthquake.xml" />
+    <File Path="../1.7/Defs/DamageDefs/Damages_Nuclear.xml" />
+    <File Path="../1.7/Defs/DamageDefs/Damages_TanyaGun.xml" />
+    <File Path="../1.7/Defs/DamageDefs/Damages_YuriExp.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/GameConditionDefs/">
+    <File Path="../1.7/Defs/GameConditionDefs/GameConditions_Misc.xml" />
+    <File Path="../1.7/Defs/GameConditionDefs/NuclearMissle.xml" />
+  </Folder>
+  <Folder Name="/XML/Patches/">
+    <File Path="../Patches/Buildings_Mineral.xml" />
+    <File Path="../Patches/Buildings_Misc.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThoughtDefs/">
+    <File Path="../1.7/Defs/ThoughtDefs/Thoughts_Soldier.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Allied/Soldiers/">
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_ChronoGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_Engineer.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_GIGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_SiegeCadreGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_SniperGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Soldiers/Items_Tanya_Gun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/nothing.xml" />
+    <File Path="../1.7/Defs/SoundDefs/ra2Click.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/TraderKindDefs/Allied/">
+    <File Path="../1.7/Defs/TraderKindDefs/Allied/TraderKinds_Caravan.xml" />
+    <File Path="../1.7/Defs/TraderKindDefs/Allied/TraderKinds_FactionBase.xml" />
+    <File Path="../1.7/Defs/TraderKindDefs/Allied/TraderKinds_Visitor.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/PawnKindDefs/">
+    <File Path="../1.7/Defs/PawnKindDefs/PawnKinds_Allied_vehicle.xml" />
+    <File Path="../1.7/Defs/PawnKindDefs/PawnKinds_Allied.xml" />
+    <File Path="../1.7/Defs/PawnKindDefs/PawnKinds_Soviet_vehicle.xml" />
+    <File Path="../1.7/Defs/PawnKindDefs/PawnKinds_Soviet.xml" />
+    <File Path="../1.7/Defs/PawnKindDefs/PawnKinds_Yuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/MapGeneration/">
+    <File Path="../1.7/Defs/MapGeneration/MapGeneratorBaseBlueprintsX_SovietT1.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/TraderKindDefs/">
+    <File Path="../1.7/Defs/TraderKindDefs/TraderKinds_Caravan_Soviet.xml" />
+    <File Path="../1.7/Defs/TraderKindDefs/TraderKinds_FactionBase_Soviet.xml" />
+    <File Path="../1.7/Defs/TraderKindDefs/TraderKinds_Visitor_Soviet.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/TraitDefs/">
+    <File Path="../1.7/Defs/TraitDefs/ra2_Traits.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Incidents.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Soviet/Vehicles/">
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Vehicles/Items_ApoGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Vehicles/Items_RhinoGun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Allied/Vehicles/">
+    <File Path="../1.7/Defs/ThingDefs/Allied/Vehicles/Items_GrizzlyGun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThinkTreeDefs/">
+    <File Path="../1.7/Defs/ThinkTreeDefs/Humanlike.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/FactionDefs/">
+    <File Path="../1.7/Defs/FactionDefs/Factions_Allied.xml" />
+    <File Path="../1.7/Defs/FactionDefs/Factions_Soviet.xml" />
+    <File Path="../1.7/Defs/FactionDefs/Factions_Yuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Allied/Buildings/">
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_AirDefense.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_Ba.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_GrandCannon.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_Pillbox_A.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_prism.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Allied/Buildings/ra2_techAllied.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/HeDiffDefs/">
+    <File Path="../1.7/Defs/HeDiffDefs/Hediffs_Desolator.xml" />
+    <File Path="../1.7/Defs/HeDiffDefs/Hediffs_DownToDie.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Player/GoldMiner/">
+    <File Path="../1.7/Defs/ThingDefs/Player/GoldMiner/GoldMiner.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Player/GoldMiner/Items_GoldBar.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ResearchProjectDefs/">
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchProjects_Ra2_Allied.xml" />
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchProjects_Ra2_Base.xml" />
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchProjects_Ra2_Soviet.xml" />
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchProjects_Ra2_Yuri.xml" />
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchTabs_Ra2.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Yuri/MiscItems/">
+    <File Path="../1.7/Defs/ThingDefs/Yuri/MiscItems/Items_Yuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Player/Weapon/">
+    <File Path="../1.7/Defs/ThingDefs/Player/Weapon/Items_ApoGun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/Soviet/">
+    <File Path="../1.7/Defs/SoundDefs/Soviet/AirDefense.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/ApoTank.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/conscript.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/desolator.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/HammerDefence.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/Nuclear.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/pillbox.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/ra2Barracks.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/RhinoTank.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Soviet/tesla.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Allied/MiscItems/">
+    <File Path="../1.7/Defs/ThingDefs/Allied/MiscItems/Items_Allied.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/DesignationCategoryDefs/">
+    <File Path="../1.7/Defs/DesignationCategoryDefs/ThingCategories.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SongDefs/">
+    <File Path="../1.7/Defs/SongDefs/Songs_Allied.xml" />
+    <File Path="../1.7/Defs/SongDefs/Songs_Soviet.xml" />
+    <File Path="../1.7/Defs/SongDefs/Songs_Yuri.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Soviet/Soldiers/">
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Soldiers/Items_ConscriptGun.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Soldiers/Items_Desolator.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Soldiers/Items_Engineer.xml" />
+    <File Path="../1.7/Defs/ThingDefs/Soviet/Soldiers/Items_TeslaTrooperGun.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/Allied/">
+    <File Path="../1.7/Defs/SoundDefs/Allied/AirDefense.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/Chrono.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/GI.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/grandcannon.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/GrizzlyTank.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/pillbox_A.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/prism.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/ra2Barracks.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/SiegeCadre.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/Sniper.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/Storm.xml" />
+    <File Path="../1.7/Defs/SoundDefs/Allied/tanya.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs/Nature/">
+    <File Path="../1.7/Defs/ThingDefs/Nature/GoldMineral.xml" />
+  </Folder>
 </Solution>

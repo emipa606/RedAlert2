@@ -12,9 +12,6 @@ public class CompPrismTower : ThingComp
 
     private const float SpinRateFactor = 0.006666667f;
     private readonly string path = "ra2/Prism tower/";
-
-    //public static readonly Material PrismMat = MaterialPool.MatFrom("Things/Building/Power/WatermillGenerator/WatermillGeneratorBlades");
-    //public Material PrismMat;
     private bool cacheDirty = true;
     private float spinPosition;
     private float spinRate = 1f;
@@ -76,9 +73,6 @@ public class CompPrismTower : ThingComp
         {
             Graphics.DrawMesh(MeshPool.plane10Flip, matrix, MaterialPool.MatFrom($"{path}0"), 0);
         }
-
-
-        // Log.Warning("now index is "+getMat());
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)

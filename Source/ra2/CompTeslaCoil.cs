@@ -15,10 +15,8 @@ public class CompTeslaCoil : ThingComp
     private static readonly string path2 = "ra2/Projectile/Lighting";
 
     private static readonly List<Texture2D>
-        list = ContentFinder<Texture2D>.GetAllInFolder(path2).ToList(); //new List<Texture2D>();
+        list = ContentFinder<Texture2D>.GetAllInFolder(path2).ToList();
 
-    //public static readonly Material PrismMat = MaterialPool.MatFrom("Things/Building/Power/WatermillGenerator/WatermillGeneratorBlades");
-    //public Material PrismMat;
     private bool cacheDirty = true;
     private Material oldt;
     private string path = "ra2/Projectile/Lighting/";
@@ -45,9 +43,6 @@ public class CompTeslaCoil : ThingComp
 
     private Material getMat()
     {
-        // int speed = this.Props.speed;
-        //int index = ((this.ticktime)/speed) %4 ;
-        //if (this.ticktime>=(4* speed) -1) { this.ticktime = 0; }
         if (ticktime % 4 != 0 && oldt != null)
         {
             return oldt;
@@ -79,9 +74,6 @@ public class CompTeslaCoil : ThingComp
         {
             Graphics.DrawMesh(MeshPool.plane10Flip, matrix, getMat(), 0);
         }
-
-
-        // Log.Warning("now index is "+getMat());
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -89,7 +81,6 @@ public class CompTeslaCoil : ThingComp
         base.PostSpawnSetup(respawningAfterLoad);
         spinPosition = Rand.Range(0f, 15f);
         ticktime = 0;
-        //list = (ContentFinder<Texture2D>.GetAllInFolder(path2)).ToList<Texture2D>();
     }
 
 

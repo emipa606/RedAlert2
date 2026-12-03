@@ -68,10 +68,6 @@ public static class PawnRenderUtility_DrawEquipmentAndApparelExtras
         Mesh mesh;
         switch (aimAngle)
         {
-            case > 20f and < 160f:
-                mesh = MeshPool.plane10;
-                num += eq.def.equippedAngleOffset;
-                break;
             case > 200f and < 340f:
                 mesh = MeshPool.plane10Flip;
                 num -= 180f;
@@ -86,7 +82,6 @@ public static class PawnRenderUtility_DrawEquipmentAndApparelExtras
         num %= 360f;
         if (!pawn.TargetCurrentlyAimingAt.IsValid)
         {
-            //Log.Warning(pp.Rotation+"/");
             switch (pawn.Rotation.AsInt)
             {
                 case 0:
@@ -105,9 +100,6 @@ public static class PawnRenderUtility_DrawEquipmentAndApparelExtras
                     num = 0;
                     break;
             }
-
-
-            // num =pp.Rotation.AsAngle- 90f;
         }
 
         Material matSingle;
@@ -122,9 +114,8 @@ public static class PawnRenderUtility_DrawEquipmentAndApparelExtras
 
         var matrix = new Matrix4x4();
         var s = new Vector3(pawn.kindDef.lifeStages[0].bodyGraphicData.drawSize.x, 1,
-            pawn.kindDef.lifeStages[0].bodyGraphicData.drawSize.y); //new Vector3(5,1,5);
+            pawn.kindDef.lifeStages[0].bodyGraphicData.drawSize.y);
         matrix.SetTRS(drawPos + new Vector3(0, 1, 0), num.ToQuat(), s);
-        // Graphics.DrawMesh(mesh, drawPos, Quaternion.AngleAxis(num, Vector3.up), matSingle, 0);
         Graphics.DrawMesh(mesh, matrix, matSingle, 0);
         return false;
     }

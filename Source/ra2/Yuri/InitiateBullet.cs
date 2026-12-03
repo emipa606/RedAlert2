@@ -29,8 +29,6 @@ public class InitiateBullet : Projectile
             }
         }
 
-        //else
-        //{
         var fire = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
         fire.fireSize = 0.1f;
         if (map.thingGrid.ThingAt(ExactPosition.ToIntVec3(), ThingDefOf.Fire) != null)
@@ -41,8 +39,5 @@ public class InitiateBullet : Projectile
         {
             GenSpawn.Spawn(fire, ExactPosition.ToIntVec3(), map, Rot4.North);
         }
-
-
-        // }
     }
 }

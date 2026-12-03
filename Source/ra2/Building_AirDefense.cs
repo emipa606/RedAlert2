@@ -55,7 +55,6 @@ public class Building_AirDefense : Building
                 return false;
             }
 
-            // if (this.restoreBullet < 1) return false;
             var compPowerTrader = this.TryGetComp<CompPowerTrader>();
             if (compPowerTrader is { PowerOn: false })
             {
@@ -90,7 +89,6 @@ public class Building_AirDefense : Building
         }
 
 
-        // String sb = base.GetInspectString() + "\n" + Translator.Translate("restoreBullet") + ":" + this.restoreBullet + "\n" + Translator.Translate("restoreProgress") + ":" + (this.ticks);
         return sb.ToString();
     }
 
@@ -98,34 +96,27 @@ public class Building_AirDefense : Building
     {
         base.Tick();
         doTurretTick();
-        //  if (this.restoreBullet < this.TopSizeComp.Props.maxStoreBullet) {
         var compPowerTrader = this.TryGetComp<CompPowerTrader>();
         if (compPowerTrader is { PowerOn: true })
         {
             ticks++;
         }
-        //    }
-
 
         if (ticks < ticksAirInterval)
         {
             return;
         }
 
-        //this.restoreBullet++;
         if (ShouldAttackNow)
         {
             airThings = AirThings(AirCells);
             if (airThings.Count > 0)
             {
-                // Log.Warning("c > 0");
                 var t = airThings.RandomElement();
 
 
                 turnAndAttack(t);
             }
-
-            //  Log.Warning("air thing is "+this.airThings.Count);
         }
 
         ticks = 0;
@@ -150,13 +141,10 @@ public class Building_AirDefense : Building
                 {
                     continue;
                 }
-                //if(thing is Skyfaller)
-                // Log.Warning("thing in "+intVec+" is "+thing);
 
                 if (IsAirTarget(thing))
                 {
                     list.Add(thing);
-                    //Log.Warning("thing in " + intVec + " is " + thing + " isair");
                 }
             }
         }
@@ -202,14 +190,12 @@ public class Building_AirDefense : Building
         {
             FleckMaker.ThrowSmoke(t.DrawPos, Map, 3f);
         }
-        //  GenExplosion.DoExplosion(t.Position, t.Map, 2f, DamageDefOf.Bomb, this, 3, -1, SoundDefOf.Artillery_ShellLoaded, null, null, t, null, 0, 1, false, null, 0, 1, 0, false);
 
         if (isPlayerInside(t) != null)
         {
             var builder = new StringBuilder();
             var text = "BeshotdownMsg".Translate(Faction.def.fixedName);
 
-            // builder.AppendLine("Oh,no!One or more of our colonists were shot down by " + this.Faction.def.fixedName + "'s Antiaircraft gun:");
             builder.AppendLine(text);
 
             var pl = isPlayerInside(t);
@@ -227,8 +213,6 @@ public class Building_AirDefense : Building
 
         destoryAir(t);
         nowTarget = null;
-
-        //  Log.Warning(t + " is air target");
     }
 
     private void destoryAir(Thing t)
@@ -242,11 +226,6 @@ public class Building_AirDefense : Building
                 if (thing is Pawn p)
                 {
                     p.Kill(null);
-                    //Corpse cp = ((Corpse)ThingMaker.MakeThing(p.RaceProps.corpseDef,null));
-                    //cp.InnerPawn = p;
-                    //cp.GetComp<CompRottable>().RotImmediately();
-
-                    //leftthing.Add(cp);
                     leftthing.Add(p);
                 }
                 else
@@ -262,7 +241,6 @@ public class Building_AirDefense : Building
                 if (tt is not Pawn)
                 {
                     var v = rr.Next(100);
-                    // Log.Warning(v+"/"+Settings.droppodCargoDropPercentage+"%");
                     if (v >= Settings.droppodCargoDropPercentage)
                     {
                         continue;
@@ -307,7 +285,6 @@ public class Building_AirDefense : Building
                     return false;
                 }
 
-                // Log.Warning(BulletStore.theBullet.Count+" now");
                 foreach (var pe in BulletStore.theBullet)
                 {
                     if (pe.shell != p1)
@@ -315,17 +292,13 @@ public class Building_AirDefense : Building
                         continue;
                     }
 
-                    // Log.Message("equal!");
                     if (pe.launcher == null)
                     {
                         continue;
                     }
 
-                    //   Log.Message("not null");
                     if (pe.launcher.Faction != Faction && pe.launcher.Faction.HostileTo(Faction))
                     {
-                        //  Log.Message("equal faction!");
-                        // BulletStore.theBullet.Remove(pe);
                         return true;
                     }
                 }
@@ -388,11 +361,7 @@ public class Building_AirDefense : Building
         var powerComp = this.TryGetComp<CompPowerTrader>();
         if ((powerComp == null || powerComp.PowerOn) && Spawned)
         {
-            //  if ((this.ShouldAttackNow))
-            // {
-
             top.TurretTopTick();
-            // }
         }
     }
 

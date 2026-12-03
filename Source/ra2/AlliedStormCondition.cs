@@ -7,11 +7,9 @@ namespace ra2;
 public class AlliedStormCondition : ThingWithComps //GameCondition
 {
     private const int RainDisableTicksAfterConditionEnds = 30000;
-
-    // private static readonly IntRange AreaRadiusRange = new IntRange(10,35);
-
     private static readonly IntRange TicksBetweenStrikes = new(20, 60);
     private readonly List<IntVec3> canATKCells = [];
+    public Map SingleMap;
 
     private int areaRadius;
 
@@ -20,7 +18,6 @@ public class AlliedStormCondition : ThingWithComps //GameCondition
     private int hitTime;
 
     private int nextLightningTicks;
-    public Map SingleMap;
     private int ticks;
 
 
@@ -37,8 +34,6 @@ public class AlliedStormCondition : ThingWithComps //GameCondition
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        //this.areaRadius = AlliedStormCondition.AreaRadiusRange.RandomInRange;
-        //this.FindGoodCenterLocation();
         CellsAround(centerLocation.ToIntVec3);
     }
 
@@ -54,10 +49,8 @@ public class AlliedStormCondition : ThingWithComps //GameCondition
 
         if (Find.TickManager.TicksGame > nextLightningTicks)
         {
-            //  Vector2 vector = Rand.UnitVector2 * Rand.Range(0f, (float)this.areaRadius);
             var intVec =
                 canATKCells.RandomElement();
-            // new IntVec3((int)Math.Round((double)vector.x) + this.centerLocation.x, 0, (int)Math.Round((double)vector.y) + this.centerLocation.z);
             if (IsGoodLocationForStrike(intVec))
             {
                 SingleMap.weatherManager.eventHandler.AddEvent(new WeatherObject_Thunder(SingleMap, intVec));
@@ -81,9 +74,6 @@ public class AlliedStormCondition : ThingWithComps //GameCondition
         {
             canATKCells.Add(pos + GenRadial.RadialPattern[i]);
         }
-
-
-        // return this.airCells;
     }
 
     private void End()
@@ -110,7 +100,7 @@ public class AlliedStormCondition : ThingWithComps //GameCondition
 
     private bool IsGoodLocationForStrike(IntVec3 loc)
     {
-        return loc.InBounds(SingleMap); // && !loc.Roofed(SingleMap) && loc.Standable(SingleMap);
+        return loc.InBounds(SingleMap);
     }
 
     private bool IsGoodCenterLocation(IntVec2 loc)

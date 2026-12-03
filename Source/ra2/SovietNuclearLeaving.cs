@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using System.Text;
 using RimWorld;
@@ -10,10 +11,8 @@ namespace ra2;
 
 public class SovietNuclearLeaving : ThingWithComps
 {
-    public int destinationTile = -1;
-
-    //public IntVec3 targetCell;
     private Vector3 ExactPosition = Vector3.zero;
+    public int destinationTile = -1;
 
     private MapParent mapParent;
     private float speed = 0.001f;
@@ -23,6 +22,7 @@ public class SovietNuclearLeaving : ThingWithComps
     public override Vector3 DrawPos => ExactPosition;
 
 
+    [Obsolete("Try to leave HugsLib")]
     protected override void Tick()
     {
         base.Tick();
@@ -51,6 +51,7 @@ public class SovietNuclearLeaving : ThingWithComps
     }
 
 
+    [Obsolete("Try to leave HugsLib")]
     private void Booom()
     {
         if (!Find.WorldObjects.AnyMapParentAt(destinationTile))

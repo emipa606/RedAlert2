@@ -2,7 +2,7 @@
 
 namespace ra2;
 
-public class BulletStore
+public static class BulletStore
 {
     public static readonly List<ProjectileEnd> theBullet = [];
 }

@@ -1,4 +1,5 @@
-﻿using RimWorld;
+﻿using System.Linq;
+using RimWorld;
 using Verse;
 
 namespace ra2;
@@ -89,19 +90,19 @@ public class Projectile_Desolator : Projectile_Line
         var hat = false;
         var upc = false;
         var belowc = false;
-        foreach (var ap in p.apparel.WornApparel)
+        foreach (var ap in p.apparel.WornApparel.Select(apparel => apparel.def.defName))
         {
-            if (ap.def.defName.EqualsIgnoreCase("ra2_hat_desolator"))
+            if (ap.EqualsIgnoreCase("ra2_hat_desolator"))
             {
                 hat = true;
             }
 
-            if (ap.def.defName.EqualsIgnoreCase("ra2_parka_desolator"))
+            if (ap.EqualsIgnoreCase("ra2_parka_desolator"))
             {
                 upc = true;
             }
 
-            if (ap.def.defName.EqualsIgnoreCase("ra2_pants_desolator"))
+            if (ap.EqualsIgnoreCase("ra2_pants_desolator"))
             {
                 belowc = true;
             }

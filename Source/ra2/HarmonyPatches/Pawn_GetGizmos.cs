@@ -24,10 +24,7 @@ public static class Pawn_GetGizmos
 
         foreach (var attack in GetTeleGizmos(__instance))
         {
-            //yield return attack;
-
             nes.Add(attack);
-            //  Log.Warning(nes.Count+"/");
         }
 
         __result = nes.AsEnumerable();

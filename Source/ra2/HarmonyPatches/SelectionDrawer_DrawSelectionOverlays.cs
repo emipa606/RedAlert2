@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using System;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,6 +9,7 @@ namespace ra2.Yuri;
 [HarmonyPatch(typeof(SelectionDrawer), nameof(SelectionDrawer.DrawSelectionOverlays))]
 public static class SelectionDrawer_DrawSelectionOverlays
 {
+    [Obsolete("Try to leave HugsLib")]
     public static void Postfix()
     {
         foreach (var obj in Find.Selector.SelectedObjects)
@@ -26,7 +28,7 @@ public static class SelectionDrawer_DrawSelectionOverlays
             {
                 var controler =
                     ModBaseRa2.Instance._controlstorage.BeControlerAndControler.TryGetValue(key);
-                if (controler.Map == key.Map)
+                if (controler?.Map == key.Map)
                 {
                     HighDrawLineBetween(key.Position.ToVector3(), controler.Position.ToVector3(),
                         MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent,
@@ -37,7 +39,7 @@ public static class SelectionDrawer_DrawSelectionOverlays
             {
                 var becontroler =
                     ModBaseRa2.Instance._controlstorage.ControlerAndBeControler.TryGetValue(key);
-                if (key.Map == becontroler.Map)
+                if (key.Map == becontroler?.Map)
                 {
                     HighDrawLineBetween(becontroler.Position.ToVector3(), key.Position.ToVector3(),
                         MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.Transparent,

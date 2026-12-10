@@ -16,9 +16,8 @@
     </li>
     <li>
       <packageId>UnlimitedHugs.HugsLib</packageId>
-      <displayName>HugsLib</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/818773962</steamWorkshopUrl>
-      <downloadUrl>https://github.com/UnlimitedHugs/RimworldHugsLib</downloadUrl>
+      <displayName>HugsLib (1.7 Unofficial)</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3851066256</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
@@ -210,6 +209,8 @@ Emmmmmm....
 [*] Do not report errors by making a discussion-thread, I get no notification of that.
 [*] If you have the solution for a problem, please post it to the GitHub repository.
 [*] Use [url=https://github.com/RimSort/RimSort/releases/latest]RimSort[/url] to sort your mods
-[/list]  | yuri</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.7.0</modVersion>
+[/list]  | yuri 
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/changelog/3850315525][img]https://img.shields.io/github/v/release/emipa606/RedAlert2?label=latest%20version&amp;style=plastic&amp;color=9f1111&amp;labelColor=black[/img][/url] | yuri</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.7.1</modVersion>
 </ModMetaData>
